@@ -1,0 +1,55 @@
+export const SKILL_CATEGORIES = [
+  {
+    id: 'programming',
+    title: 'Programming',
+    icon: 'Code2',
+    accent: 'blue',
+    items: ['Python', 'Java', 'JavaScript', 'SQL'],
+  },
+  {
+    id: 'frontend',
+    title: 'Frontend',
+    icon: 'Layout',
+    accent: 'cyan',
+    items: ['HTML', 'CSS', 'JavaScript', 'React.js'],
+  },
+  {
+    id: 'backend',
+    title: 'Backend',
+    icon: 'Server',
+    accent: 'violet',
+    items: ['Django', 'FastAPI', 'Java Spring Boot', 'REST APIs'],
+  },
+  {
+    id: 'databases',
+    title: 'Databases',
+    icon: 'Database',
+    accent: 'emerald',
+    items: ['PostgreSQL', 'Supabase'],
+  },
+  {
+    id: 'aiml',
+    title: 'AI / Machine Learning',
+    icon: 'BrainCircuit',
+    accent: 'purple',
+    items: [
+      'NumPy',
+      'Pandas',
+      'Scikit-learn',
+      'Random Forest',
+      'Isolation Forest',
+      'TF-IDF',
+      'Data preprocessing',
+      'Feature engineering',
+      'Model evaluation',
+    ],
+  },
+  {
+    id: 'tools',
+    title: 'Tools',
+    icon: 'Wrench',
+    accent: 'amber',
+    items: ['Git', 'GitHub', 'Postman', 'VS Code', 'Android Studio'],
+  },
+];
+
