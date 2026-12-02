@@ -2,7 +2,7 @@ from contextlib import asynccontextmanager
 import hmac
 from fastapi import Depends, FastAPI, Header, HTTPException, status
 from fastapi.middleware.cors import CORSMiddleware
-from sqlalchemy import text
+from sqlalchemy import inspect, text
 from sqlalchemy.orm import Session
 
 from .config import get_settings
@@ -34,10 +34,28 @@ app.add_middleware(
 )
 
 
+@app.get("/", tags=["System"])
+def root() -> dict[str, str]:
+    return {
+        "service": settings.app_name,
+        "docs": "/docs",
+        "health": "/api/v1/health",
+    }
+
+
 @app.get("/api/v1/health", response_model=HealthResponse, tags=["System"])
 def health_check(db: Session = Depends(get_db)) -> HealthResponse:
+    Base.metadata.create_all(bind=engine)
     db.execute(text("SELECT 1"))
-    return HealthResponse(status="ok", service=settings.app_name)
+    tables = inspect(engine).get_table_names()
+    count = db.query(ContactMessage).count()
+    return HealthResponse(
+        status="ok",
+        service=settings.app_name,
+        database_dialect=engine.dialect.name,
+        tables=tables,
+        contact_messages_count=count,
+    )
 
 
 @app.post(
@@ -49,7 +67,7 @@ def health_check(db: Session = Depends(get_db)) -> HealthResponse:
 def submit_contact(payload: ContactCreate, db: Session = Depends(get_db)) -> ContactSubmitResponse:
     record = ContactMessage(
         name=payload.name.strip(),
-        email=str(payload.email).strip(),
+        email=payload.email.strip(),
         subject=payload.subject.strip(),
         message=payload.message.strip(),
     )
@@ -81,4 +99,3 @@ def list_messages(
         .limit(100)
         .all()
     )
-

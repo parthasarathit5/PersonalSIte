@@ -5,6 +5,8 @@ backend/fastapi/.venv/
 backend/fastapi/__pycache__/
 *.pyc
 *.pyo
+*.db
+*.sqlite3
 
 # Environment files
 .env

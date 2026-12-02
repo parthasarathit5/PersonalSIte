@@ -154,3 +154,4 @@ export function DocumentModal({ doc, onClose }) {
     </AnimatePresence>
   );
 }
+
