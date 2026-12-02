@@ -33,7 +33,7 @@ export function EducationSection({ onSelectDocument }) {
         <SectionHeading
           eyebrow="Education"
           title="Academic foundation & credentials"
-          description="Currently pursuing B.Tech in Artificial Intelligence & Machine Learning with verified academic records."
+          description="B.Tech in Artificial Intelligence & Machine Learning alongside verified school and intermediate records."
         />
 
         <div className="relative pl-6 sm:pl-8 border-l border-[var(--border-strong)] space-y-6 max-w-4xl">
@@ -58,7 +58,7 @@ export function EducationSection({ onSelectDocument }) {
                         <div className="flex flex-wrap items-center gap-2 mb-2">
                           <span
                             className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-mono ${
-                              item.status === 'Currently Pursuing'
+                              idx === 0
                                 ? 'bg-emerald-500/15 text-emerald-400 border border-emerald-500/30'
                                 : 'bg-[var(--bg-subtle)] text-[var(--text-muted)] border border-[var(--border-subtle)]'
                             }`}

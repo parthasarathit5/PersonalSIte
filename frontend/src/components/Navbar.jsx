@@ -71,15 +71,23 @@ export function Navbar({ theme, onToggleTheme, onOpenResume }) {
           onClick={() => handleNavClick('home')}
           className="flex items-center gap-2.5 text-left group cursor-pointer"
         >
-          <span
-            className="w-9 h-9 rounded-xl flex items-center justify-center font-bold text-sm text-white bg-gradient-to-br from-blue-600 to-violet-600 shadow-md shadow-blue-600/20 group-hover:scale-105 transition-transform"
-            style={{ fontFamily: 'var(--font-display)' }}
-          >
-            {PROFILE.initials}
-          </span>
+          {PROFILE.avatarImage ? (
+            <img
+              src={PROFILE.avatarImage}
+              alt={PROFILE.name}
+              className="w-9 h-9 rounded-xl object-cover object-top border border-blue-500/40 shadow-md shadow-blue-600/20 group-hover:scale-105 transition-transform"
+            />
+          ) : (
+            <span
+              className="w-9 h-9 rounded-xl flex items-center justify-center font-bold text-sm text-white bg-gradient-to-br from-blue-600 to-violet-600 shadow-md shadow-blue-600/20 group-hover:scale-105 transition-transform"
+              style={{ fontFamily: 'var(--font-display)' }}
+            >
+              {PROFILE.initials}
+            </span>
+          )}
           <span className="hidden sm:flex flex-col leading-tight">
             <span
-              className="text-sm font-bold text-[var(--text-primary)] tracking-tight"
+              className="text-xs xl:text-sm font-bold text-[var(--text-primary)] tracking-tight"
               style={{ fontFamily: 'var(--font-display)' }}
             >
               {PROFILE.name}

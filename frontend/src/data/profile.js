@@ -4,16 +4,15 @@
  */
 
 export const PROFILE = {
-  name: 'Talapala Partha Sarathi',
-  shortName: 'T. Partha Sarathi',
+  name: 'TALAPALA PARTHA SARATHI',
   initials: 'TPS',
   headline: 'Software Developer | Python Developer | AI/ML Enthusiast',
   heroIntro:
     'I build practical software applications, intelligent systems, and backend solutions by combining programming, modern web technologies, databases, and machine learning.',
   location: 'Chennai, India',
-  currentStatus: 'Pursuing B.Tech in AI & ML · Expected 2027',
-  avatarImage: null, // Optional path e.g. '/images/profile.jpg' — uses initials badge until provided
-  resumeUrl: '/resume.pdf', // Served from frontend/public/resume.pdf
+  currentStatus: 'B.Tech in AI & ML · Expected 2027',
+  avatarImage: '/images/profile.jpg',
+  resumeUrl: '/resume.pdf',
 
   // Direct contact & social links
   email: import.meta.env.VITE_CONTACT_EMAIL?.trim() || 'talapalaparthasarathi9@gmail.com',
@@ -30,7 +29,7 @@ export const PROFILE = {
 
 export const ABOUT_CONTENT = {
   summary: [
-    'I am Talapala Partha Sarathi, currently pursuing a B.Tech in Artificial Intelligence and Machine Learning at Saveetha Institute of Medical and Technical Sciences (SIMATS), Chennai (expected graduation in 2027), with 9 months of hands-on industry internship experience.',
+    'I am TALAPALA PARTHA SARATHI, a final-year B.Tech student in Artificial Intelligence and Machine Learning at Saveetha Institute of Medical and Technical Sciences (SIMATS), Chennai (Expected 2027), with 9 months of hands-on industry internship experience.',
     'My core focus lies at the intersection of backend engineering and applied machine learning. I enjoy designing clean REST APIs with Python, Django, and FastAPI, modeling relational data in PostgreSQL, and building machine learning workflows that solve practical real-world problems.',
     'Alongside Python and Java fundamentals, I build responsive React and Flutter interfaces and end-to-end applications—from intelligent personal finance platforms like LifeLedger AI to full-stack e-commerce, attendance LMS, fraud classification, and academic prediction systems.',
   ],
@@ -38,7 +37,7 @@ export const ABOUT_CONTENT = {
     {
       label: 'Academic Track',
       value: 'B.Tech AI & ML',
-      detail: 'Pursuing · Expected 2027 (CGPA 8.41)',
+      detail: 'SIMATS Chennai · Expected 2027 (CGPA 8.41)',
     },
     {
       label: 'Industry Experience',

@@ -103,17 +103,17 @@ export function HeroSection({ onOpenResume }) {
             className="lg:col-span-7"
           >
             {/* Avatar + Status Pill */}
-            <div className="flex flex-wrap items-center gap-3.5 mb-6">
+            <div className="flex flex-wrap items-center gap-4 mb-6">
               {PROFILE.avatarImage ? (
                 <img
                   src={PROFILE.avatarImage}
                   alt={PROFILE.name}
-                  className="w-14 h-14 rounded-2xl object-cover border border-[var(--border-strong)] shadow-lg"
+                  className="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl object-cover object-top border-2 border-blue-500/40 shadow-xl shadow-blue-600/20"
                 />
               ) : (
                 <div
                   aria-label={`${PROFILE.name} initials`}
-                  className="w-14 h-14 rounded-2xl flex items-center justify-center font-bold text-lg text-white bg-gradient-to-br from-blue-600 via-indigo-600 to-violet-600 shadow-lg shadow-blue-600/25 border border-white/15"
+                  className="w-16 h-16 rounded-2xl flex items-center justify-center font-bold text-lg text-white bg-gradient-to-br from-blue-600 via-indigo-600 to-violet-600 shadow-lg shadow-blue-600/25 border border-white/15"
                   style={{ fontFamily: 'var(--font-display)' }}
                 >
                   {PROFILE.initials}
@@ -127,11 +127,11 @@ export function HeroSection({ onOpenResume }) {
             </div>
 
             <h1
-              className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-[var(--text-primary)] leading-[1.08]"
+              className="text-3xl sm:text-5xl lg:text-[3.25rem] font-extrabold tracking-tight text-[var(--text-primary)] leading-[1.12]"
               style={{ fontFamily: 'var(--font-display)' }}
             >
               Hi, I&apos;m{' '}
-              <span className="text-gradient-accent block sm:inline">
+              <span className="text-gradient-accent block mt-1">
                 {PROFILE.name}
               </span>
             </h1>

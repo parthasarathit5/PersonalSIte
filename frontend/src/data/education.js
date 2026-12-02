@@ -3,7 +3,7 @@ export const EDUCATION = [
     id: 'btech-aiml',
     degree: 'B.Tech – Artificial Intelligence and Machine Learning',
     institution: 'Saveetha Institute of Medical and Technical Sciences (SIMATS), Chennai',
-    status: 'Currently Pursuing',
+    status: 'Final Year',
     expectedCompletion: 'Expected 2027',
     scoreLabel: 'Current CGPA',
     scoreValue: '8.41',
@@ -22,7 +22,7 @@ export const EDUCATION = [
   {
     id: 'higher-secondary',
     degree: 'Class XII (Intermediate / Higher Secondary)',
-    institution: 'Senior Secondary Education',
+    institution: 'Narayana Junior College',
     status: 'Completed',
     expectedCompletion: '12th Grade',
     scoreLabel: 'Score',
@@ -42,7 +42,7 @@ export const EDUCATION = [
   {
     id: 'secondary',
     degree: 'Class X (School / Secondary)',
-    institution: 'Secondary School Education',
+    institution: 'Macca High School',
     status: 'Completed',
     expectedCompletion: '10th Grade',
     scoreLabel: 'Score',

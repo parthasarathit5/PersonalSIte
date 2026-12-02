@@ -1,6 +1,6 @@
 <div align="center">
 
-# T. Partha Sarathi — Developer Portfolio
+# TALAPALA PARTHA SARATHI — Developer Portfolio
 
 **Software Developer · Python Developer · AI/ML Enthusiast**
 
@@ -35,8 +35,8 @@
 
 ## Profile Overview
 
-- **Candidate**: T. Partha Sarathi (Chennai, India)
-- **Education**: Pursuing **B.Tech in Artificial Intelligence & Machine Learning** at Saveetha Institute of Medical and Technical Sciences (SIMATS), Expected **2027** (Current CGPA: **8.41** · 12th: **91%** · 10th: **100%**)
+- **Candidate**: TALAPALA PARTHA SARATHI (Chennai, India) · Mobile: `+91 7780383832` · Email: `talapalaparthasarathi9@gmail.com`
+- **Education**: **B.Tech in Artificial Intelligence & Machine Learning** at Saveetha Institute of Medical and Technical Sciences (SIMATS), Expected **2027** (CGPA: **8.41**) · Class XII: **Narayana Junior College (91%)** · Class X: **Macca High School (100%)**
 - **Experience**: **9 months** internship at **Spark AI Edutech Solutions** (*Python Developer / AI-ML Intern*)
 - **Flagship Project**: **LifeLedger AI** — Intelligent Personal Finance Management System combining Flutter, Django, PostgreSQL, Supabase, and ML pipelines (`TF-IDF + Random Forest`, `Isolation Forest` anomaly detection, and behavioral mood/impulse analysis)
 
@@ -214,5 +214,5 @@ Deploy `backend/fastapi/` to a Python hosting platform (e.g., **Render** or **Ra
 ---
 
 <div align="center">
-  <sub>Built by <strong>T. Partha Sarathi</strong> · Source available on <a href="https://github.com/parthasarathit5/PersonalSIte">GitHub</a></sub>
+  <sub>Built by <strong>TALAPALA PARTHA SARATHI</strong> · Source available on <a href="https://github.com/parthasarathit5/PersonalSIte">GitHub</a></sub>
 </div>
