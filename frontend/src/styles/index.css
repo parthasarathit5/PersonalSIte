@@ -7,41 +7,41 @@
 }
 
 :root {
-  --bg-primary: #07080d;
-  --bg-secondary: #0c0e17;
-  --bg-elevated: rgba(17, 20, 32, 0.72);
-  --bg-elevated-solid: #111420;
-  --bg-subtle: rgba(255, 255, 255, 0.03);
+  --bg-primary: #060918;
+  --bg-secondary: #0b1224;
+  --bg-elevated: rgba(15, 23, 42, 0.76);
+  --bg-elevated-solid: #0f172a;
+  --bg-subtle: rgba(148, 163, 184, 0.06);
   --text-primary: #f8fafc;
   --text-secondary: #cbd5e1;
-  --text-muted: #8b98b0;
-  --border-subtle: rgba(255, 255, 255, 0.08);
-  --border-strong: rgba(255, 255, 255, 0.16);
-  --accent-blue: #3b82f6;
+  --text-muted: #94a3b8;
+  --border-subtle: rgba(148, 163, 184, 0.14);
+  --border-strong: rgba(148, 163, 184, 0.24);
+  --accent-blue: #38bdf8;
   --accent-violet: #8b5cf6;
   --accent-cyan: #22d3ee;
-  --accent-glow: rgba(99, 102, 241, 0.18);
-  --grid-line: rgba(255, 255, 255, 0.03);
-  --shadow-card: 0 20px 50px -20px rgba(0, 0, 0, 0.65);
+  --accent-glow: rgba(56, 189, 248, 0.18);
+  --grid-line: rgba(148, 163, 184, 0.04);
+  --shadow-card: 0 20px 50px -20px rgba(2, 6, 23, 0.75);
   color-scheme: dark;
 }
 
 html.light {
-  --bg-primary: #f6f8fc;
-  --bg-secondary: #eef2f9;
-  --bg-elevated: rgba(255, 255, 255, 0.85);
+  --bg-primary: #f1f5fb;
+  --bg-secondary: #e6edf7;
+  --bg-elevated: rgba(255, 255, 255, 0.88);
   --bg-elevated-solid: #ffffff;
-  --bg-subtle: rgba(15, 23, 42, 0.03);
+  --bg-subtle: rgba(15, 23, 42, 0.04);
   --text-primary: #0f172a;
   --text-secondary: #334155;
   --text-muted: #64748b;
-  --border-subtle: rgba(15, 23, 42, 0.09);
-  --border-strong: rgba(15, 23, 42, 0.18);
+  --border-subtle: rgba(15, 23, 42, 0.1);
+  --border-strong: rgba(15, 23, 42, 0.2);
   --accent-blue: #2563eb;
   --accent-violet: #7c3aed;
   --accent-cyan: #0891b2;
-  --accent-glow: rgba(59, 130, 246, 0.12);
-  --grid-line: rgba(15, 23, 42, 0.04);
+  --accent-glow: rgba(37, 99, 235, 0.14);
+  --grid-line: rgba(15, 23, 42, 0.045);
   --shadow-card: 0 18px 40px -20px rgba(15, 23, 42, 0.14);
   color-scheme: light;
 }
@@ -55,6 +55,9 @@ body {
   margin: 0;
   font-family: var(--font-sans);
   background-color: var(--bg-primary);
+  background-image:
+    radial-gradient(ellipse 80% 50% at 20% -10%, rgba(56, 189, 248, 0.1), transparent 60%),
+    radial-gradient(ellipse 60% 45% at 85% 10%, rgba(139, 92, 246, 0.1), transparent 55%);
   color: var(--text-primary);
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
