@@ -1,4 +1,4 @@
-import { ExternalLink } from 'lucide-react';
+import { ExternalLink, Mail, Phone } from 'lucide-react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { Github, Linkedin } from './BrandIcons';
 import { NAV_ITEMS, PROFILE } from '../data/profile';
@@ -65,24 +65,44 @@ export function Footer() {
             </ul>
           </div>
 
-          {/* Socials */}
+          {/* Socials & Direct Contact */}
           <div>
             <h3 className="text-xs font-mono uppercase tracking-wider text-[var(--text-muted)] mb-3">
               Connect
             </h3>
-            <div className="flex flex-wrap gap-3">
+            <div className="flex flex-wrap gap-2.5">
               <a
-                href={PROFILE.githubUrl}
+                href={PROFILE.githubReposUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg text-sm border border-[var(--border-subtle)] bg-[var(--bg-subtle)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:border-[var(--border-strong)] transition-colors"
               >
                 <Github className="w-4 h-4" />
-                <span>GitHub</span>
+                <span>GitHub Repos</span>
                 <ExternalLink className="w-3 h-3 opacity-60" />
               </a>
 
-              {PROFILE.linkedinUrl ? (
+              {PROFILE.phone && (
+                <a
+                  href={`tel:${PROFILE.phone.replace(/\s+/g, '')}`}
+                  className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg text-sm border border-[var(--border-subtle)] bg-[var(--bg-subtle)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:border-[var(--border-strong)] transition-colors"
+                >
+                  <Phone className="w-4 h-4 text-emerald-400" />
+                  <span>{PROFILE.phone}</span>
+                </a>
+              )}
+
+              {PROFILE.email && (
+                <a
+                  href={`mailto:${PROFILE.email}`}
+                  className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg text-sm border border-[var(--border-subtle)] bg-[var(--bg-subtle)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:border-[var(--border-strong)] transition-colors"
+                >
+                  <Mail className="w-4 h-4 text-[var(--accent-blue)]" />
+                  <span>Email</span>
+                </a>
+              )}
+
+              {PROFILE.linkedinUrl && (
                 <a
                   href={PROFILE.linkedinUrl}
                   target="_blank"
@@ -93,15 +113,6 @@ export function Footer() {
                   <span>LinkedIn</span>
                   <ExternalLink className="w-3 h-3 opacity-60" />
                 </a>
-              ) : (
-                <span
-                  aria-disabled="true"
-                  title="Configure VITE_LINKEDIN_URL in .env to enable LinkedIn link"
-                  className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg text-sm border border-[var(--border-subtle)] bg-[var(--bg-subtle)] text-[var(--text-muted)] opacity-70 cursor-not-allowed"
-                >
-                  <Linkedin className="w-4 h-4" />
-                  <span>LinkedIn (Configurable)</span>
-                </span>
               )}
             </div>
           </div>

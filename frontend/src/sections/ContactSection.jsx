@@ -7,7 +7,9 @@ import {
   Info,
   Loader2,
   Mail,
+  Phone,
   Send,
+  Sparkles,
 } from 'lucide-react';
 import { useState } from 'react';
 import { Github, Linkedin } from '../components/BrandIcons';
@@ -22,6 +24,27 @@ const INITIAL_FORM = {
   subject: '',
   message: '',
 };
+
+const QUICK_TEMPLATES = [
+  {
+    label: 'Job / Internship',
+    subject: 'Software Developer / AI-ML Opportunity',
+    message:
+      'Hi Talapala Partha Sarathi,\n\nWe reviewed your portfolio and projects and would like to discuss an opportunity with our engineering team. Please share your availability for a quick call.',
+  },
+  {
+    label: 'Project Collaboration',
+    subject: 'Python / AI-ML Project Collaboration',
+    message:
+      'Hi Talapala Partha Sarathi,\n\nI came across your work on LifeLedger AI and your GitHub projects. I would love to collaborate or discuss technical details with you.',
+  },
+  {
+    label: 'Freelance / Web App',
+    subject: 'Full-Stack Web / Mobile App Inquiry',
+    message:
+      'Hi Talapala Partha Sarathi,\n\nWe are looking for a developer to help build a full-stack application using Python/Django/React/Flutter and would like to discuss project scope.',
+  },
+];
 
 function validateForm(values) {
   const errors = {};
@@ -48,6 +71,7 @@ export function ContactSection() {
   const [status, setStatus] = useState({ type: 'idle', text: '' });
   const [submitting, setSubmitting] = useState(false);
   const [copiedEmail, setCopiedEmail] = useState(false);
+  const [copiedPhone, setCopiedPhone] = useState(false);
   const [copiedDraft, setCopiedDraft] = useState(false);
 
   const handleChange = (field) => (e) => {
@@ -62,12 +86,37 @@ export function ContactSection() {
     }
   };
 
+  const applyTemplate = (template) => {
+    setForm((prev) => ({
+      ...prev,
+      subject: template.subject,
+      message: template.message,
+    }));
+    setErrors((prev) => {
+      const next = { ...prev };
+      delete next.subject;
+      delete next.message;
+      return next;
+    });
+  };
+
   const handleCopyEmail = async () => {
     if (!PROFILE.email) return;
     try {
       await navigator.clipboard.writeText(PROFILE.email);
       setCopiedEmail(true);
       window.setTimeout(() => setCopiedEmail(false), 2000);
+    } catch {
+      // Ignore clipboard API restrictions
+    }
+  };
+
+  const handleCopyPhone = async () => {
+    if (!PROFILE.phone) return;
+    try {
+      await navigator.clipboard.writeText(PROFILE.phone);
+      setCopiedPhone(true);
+      window.setTimeout(() => setCopiedPhone(false), 2000);
     } catch {
       // Ignore clipboard API restrictions
     }
@@ -82,6 +131,14 @@ export function ContactSection() {
     } catch {
       // Ignore clipboard API restrictions
     }
+  };
+
+  const buildMailtoHref = () => {
+    const subject = encodeURIComponent(form.subject.trim() || 'Portfolio Inquiry');
+    const body = encodeURIComponent(
+      `From: ${form.name.trim()} (${form.email.trim()})\n\n${form.message.trim()}`
+    );
+    return `mailto:${PROFILE.email}?subject=${subject}&body=${body}`;
   };
 
   const handleSubmit = async (e) => {
@@ -107,7 +164,7 @@ export function ContactSection() {
       if (response.unconfigured) {
         setStatus({
           type: 'unconfigured',
-          text: response.message,
+          text: 'Your message is validated and ready! Click "Open in Email App" below to send directly to talapalaparthasarathi9@gmail.com, or copy the message.',
         });
       } else {
         setStatus({
@@ -138,50 +195,44 @@ export function ContactSection() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           {/* Contact Details */}
           <Reveal className="lg:col-span-5 space-y-4">
-            <div className="glass-card rounded-2xl p-6 space-y-5">
+            <div className="glass-card rounded-2xl p-6 space-y-4">
               <div>
                 <h3
                   className="text-lg font-bold text-[var(--text-primary)]"
                   style={{ fontFamily: 'var(--font-display)' }}
                 >
-                  Direct Channels
+                  {PROFILE.name}
                 </h3>
                 <p className="text-sm text-[var(--text-muted)] mt-1">
-                  Reach out via GitHub, LinkedIn, or the validated contact form.
+                  Reach out directly via phone, email, GitHub, or the contact form.
                 </p>
               </div>
 
-              {/* Email */}
-              <div className="rounded-xl p-4 border border-[var(--border-subtle)] bg-[var(--bg-subtle)] flex items-center justify-between gap-3">
-                <div className="flex items-center gap-3 min-w-0">
-                  <div className="p-2.5 rounded-lg bg-blue-500/10 border border-blue-500/20 text-[var(--accent-blue)] shrink-0">
-                    <Mail className="w-4 h-4" />
-                  </div>
-                  <div className="min-w-0">
-                    <div className="text-xs font-mono text-[var(--text-muted)]">Email</div>
-                    {PROFILE.email ? (
+              {/* Mobile / Phone */}
+              {PROFILE.phone && (
+                <div className="rounded-xl p-4 border border-[var(--border-subtle)] bg-[var(--bg-subtle)] flex items-center justify-between gap-3">
+                  <div className="flex items-center gap-3 min-w-0">
+                    <div className="p-2.5 rounded-lg bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 shrink-0">
+                      <Phone className="w-4 h-4" />
+                    </div>
+                    <div className="min-w-0">
+                      <div className="text-xs font-mono text-[var(--text-muted)]">Mobile</div>
                       <a
-                        href={`mailto:${PROFILE.email}`}
+                        href={`tel:${PROFILE.phone.replace(/\s+/g, '')}`}
                         className="text-sm font-medium text-[var(--text-primary)] hover:text-[var(--accent-blue)] truncate block"
                       >
-                        {PROFILE.email}
+                        {PROFILE.phone}
                       </a>
-                    ) : (
-                      <div className="text-xs font-mono text-[var(--text-secondary)]">
-                        Configure VITE_CONTACT_EMAIL in .env
-                      </div>
-                    )}
+                    </div>
                   </div>
-                </div>
 
-                {PROFILE.email && (
                   <button
                     type="button"
-                    onClick={handleCopyEmail}
-                    aria-label="Copy email address"
+                    onClick={handleCopyPhone}
+                    aria-label="Copy mobile number"
                     className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium border border-[var(--border-subtle)] hover:border-[var(--accent-blue)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] cursor-pointer shrink-0"
                   >
-                    {copiedEmail ? (
+                    {copiedPhone ? (
                       <>
                         <Check className="w-3.5 h-3.5 text-emerald-400" />
                         <span>Copied</span>
@@ -193,28 +244,65 @@ export function ContactSection() {
                       </>
                     )}
                   </button>
-                )}
+                </div>
+              )}
+
+              {/* Email */}
+              <div className="rounded-xl p-4 border border-[var(--border-subtle)] bg-[var(--bg-subtle)] flex items-center justify-between gap-3">
+                <div className="flex items-center gap-3 min-w-0">
+                  <div className="p-2.5 rounded-lg bg-blue-500/10 border border-blue-500/20 text-[var(--accent-blue)] shrink-0">
+                    <Mail className="w-4 h-4" />
+                  </div>
+                  <div className="min-w-0">
+                    <div className="text-xs font-mono text-[var(--text-muted)]">Email</div>
+                    <a
+                      href={`mailto:${PROFILE.email}`}
+                      className="text-sm font-medium text-[var(--text-primary)] hover:text-[var(--accent-blue)] truncate block"
+                    >
+                      {PROFILE.email}
+                    </a>
+                  </div>
+                </div>
+
+                <button
+                  type="button"
+                  onClick={handleCopyEmail}
+                  aria-label="Copy email address"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium border border-[var(--border-subtle)] hover:border-[var(--accent-blue)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] cursor-pointer shrink-0"
+                >
+                  {copiedEmail ? (
+                    <>
+                      <Check className="w-3.5 h-3.5 text-emerald-400" />
+                      <span>Copied</span>
+                    </>
+                  ) : (
+                    <>
+                      <Copy className="w-3.5 h-3.5" />
+                      <span>Copy</span>
+                    </>
+                  )}
+                </button>
               </div>
 
-              {/* GitHub */}
+              {/* GitHub Repositories */}
               <a
-                href={PROFILE.githubUrl}
+                href={PROFILE.githubReposUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="rounded-xl p-4 border border-[var(--border-subtle)] bg-[var(--bg-subtle)] hover:border-[var(--border-strong)] flex items-center justify-between gap-3 transition-colors"
               >
-                <div className="flex items-center gap-3">
-                  <div className="p-2.5 rounded-lg bg-violet-500/10 border border-violet-500/20 text-[var(--accent-violet)]">
+                <div className="flex items-center gap-3 min-w-0">
+                  <div className="p-2.5 rounded-lg bg-violet-500/10 border border-violet-500/20 text-[var(--accent-violet)] shrink-0">
                     <Github className="w-4 h-4" />
                   </div>
-                  <div>
-                    <div className="text-xs font-mono text-[var(--text-muted)]">GitHub</div>
-                    <div className="text-sm font-medium text-[var(--text-primary)]">
-                      github.com/{PROFILE.githubUsername}
+                  <div className="min-w-0">
+                    <div className="text-xs font-mono text-[var(--text-muted)]">GitHub Repositories</div>
+                    <div className="text-sm font-medium text-[var(--text-primary)] truncate">
+                      github.com/{PROFILE.githubUsername}?tab=repositories
                     </div>
                   </div>
                 </div>
-                <ExternalLink className="w-4 h-4 text-[var(--text-muted)]" />
+                <ExternalLink className="w-4 h-4 text-[var(--text-muted)] shrink-0" />
               </a>
 
               {/* LinkedIn */}
@@ -246,7 +334,7 @@ export function ContactSection() {
                   <div>
                     <div className="text-xs font-mono text-[var(--text-muted)]">LinkedIn</div>
                     <div className="text-xs font-mono text-[var(--text-secondary)]">
-                      Configure VITE_LINKEDIN_URL in .env
+                      Add LinkedIn profile URL in VITE_LINKEDIN_URL
                     </div>
                   </div>
                 </div>
@@ -261,13 +349,33 @@ export function ContactSection() {
               noValidate
               className="glass-card rounded-2xl p-6 sm:p-8 space-y-5"
             >
+              {/* 1-Click Subject & Message Quick Templates */}
+              <div>
+                <div className="flex items-center gap-1.5 text-xs font-mono uppercase tracking-wider text-[var(--text-muted)] mb-2">
+                  <Sparkles className="w-3.5 h-3.5 text-[var(--accent-violet)]" />
+                  <span>Quick Topic Templates (Optional)</span>
+                </div>
+                <div className="flex flex-wrap gap-2">
+                  {QUICK_TEMPLATES.map((tpl) => (
+                    <button
+                      key={tpl.label}
+                      type="button"
+                      onClick={() => applyTemplate(tpl)}
+                      className="px-3 py-1.5 rounded-lg text-xs font-medium border border-[var(--border-subtle)] bg-[var(--bg-subtle)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:border-[var(--accent-blue)] transition-colors cursor-pointer"
+                    >
+                      {tpl.label}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                 <div>
                   <label
                     htmlFor="contact-name"
                     className="block text-xs font-mono uppercase tracking-wider text-[var(--text-muted)] mb-2"
                   >
-                    Name *
+                    Your Name *
                   </label>
                   <input
                     id="contact-name"
@@ -276,7 +384,7 @@ export function ContactSection() {
                     value={form.name}
                     onChange={handleChange('name')}
                     aria-invalid={Boolean(errors.name)}
-                    placeholder="Your name"
+                    placeholder="Recruiter / Hiring Manager Name"
                     className="w-full px-4 py-2.5 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-subtle)] text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:border-[var(--accent-blue)] focus:outline-none transition-colors"
                   />
                   {errors.name && (
@@ -289,7 +397,7 @@ export function ContactSection() {
                     htmlFor="contact-email"
                     className="block text-xs font-mono uppercase tracking-wider text-[var(--text-muted)] mb-2"
                   >
-                    Email *
+                    Your Email *
                   </label>
                   <input
                     id="contact-email"
@@ -321,7 +429,7 @@ export function ContactSection() {
                   value={form.subject}
                   onChange={handleChange('subject')}
                   aria-invalid={Boolean(errors.subject)}
-                  placeholder="Internship / Software Engineering Opportunity"
+                  placeholder="e.g., Software Developer Internship / Python Role"
                   className="w-full px-4 py-2.5 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-subtle)] text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:border-[var(--accent-blue)] focus:outline-none transition-colors"
                 />
                 {errors.subject && (
@@ -343,7 +451,7 @@ export function ContactSection() {
                   value={form.message}
                   onChange={handleChange('message')}
                   aria-invalid={Boolean(errors.message)}
-                  placeholder="Share role details, project scope, or interview availability..."
+                  placeholder="Share role details, interview availability, or project collaboration details..."
                   className="w-full px-4 py-2.5 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-subtle)] text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:border-[var(--accent-blue)] focus:outline-none transition-colors resize-y"
                 />
                 {errors.message && (
@@ -375,29 +483,38 @@ export function ContactSection() {
               {status.type === 'unconfigured' && (
                 <div
                   role="status"
-                  className="rounded-xl p-4 border border-blue-500/30 bg-blue-500/10 text-sm text-[var(--text-secondary)] space-y-2.5"
+                  className="rounded-xl p-4 border border-blue-500/30 bg-blue-500/10 text-sm text-[var(--text-secondary)] space-y-3"
                 >
                   <div className="flex items-start gap-2.5">
                     <Info className="w-5 h-5 text-[var(--accent-blue)] shrink-0 mt-0.5" />
                     <span>{status.text}</span>
                   </div>
-                  <button
-                    type="button"
-                    onClick={handleCopyDraft}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold border border-[var(--border-strong)] bg-[var(--bg-elevated)] text-[var(--text-primary)] hover:border-[var(--accent-blue)] cursor-pointer"
-                  >
-                    {copiedDraft ? (
-                      <>
-                        <Check className="w-3.5 h-3.5 text-emerald-400" />
-                        <span>Copied message to clipboard</span>
-                      </>
-                    ) : (
-                      <>
-                        <Copy className="w-3.5 h-3.5" />
-                        <span>Copy formatted message</span>
-                      </>
-                    )}
-                  </button>
+                  <div className="flex flex-wrap gap-2.5">
+                    <a
+                      href={buildMailtoHref()}
+                      className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-semibold text-white bg-blue-600 hover:bg-blue-500 transition-colors"
+                    >
+                      <Mail className="w-3.5 h-3.5" />
+                      <span>Open in Email App</span>
+                    </a>
+                    <button
+                      type="button"
+                      onClick={handleCopyDraft}
+                      className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-semibold border border-[var(--border-strong)] bg-[var(--bg-elevated)] text-[var(--text-primary)] hover:border-[var(--accent-blue)] cursor-pointer"
+                    >
+                      {copiedDraft ? (
+                        <>
+                          <Check className="w-3.5 h-3.5 text-emerald-400" />
+                          <span>Copied message</span>
+                        </>
+                      ) : (
+                        <>
+                          <Copy className="w-3.5 h-3.5" />
+                          <span>Copy formatted message</span>
+                        </>
+                      )}
+                    </button>
+                  </div>
                 </div>
               )}
 
@@ -407,7 +524,7 @@ export function ContactSection() {
                     ? 'Connected to FastAPI backend'
                     : PROFILE.formspreeEndpoint
                       ? 'Connected to Formspree endpoint'
-                      : 'Client validation active · Backend endpoint configurable'}
+                      : 'Validated form · Direct Email & API ready'}
                 </p>
 
                 <button

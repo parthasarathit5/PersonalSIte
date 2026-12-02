@@ -9,6 +9,7 @@ import {
   Download,
   ExternalLink,
   Mail,
+  Phone,
   Send,
   Terminal,
 } from 'lucide-react';
@@ -176,15 +177,25 @@ export function HeroSection({ onOpenResume }) {
             {/* Social / Contact Links */}
             <div className="mt-7 flex flex-wrap items-center gap-3">
               <a
-                href={PROFILE.githubUrl}
+                href={PROFILE.githubReposUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium border border-[var(--border-subtle)] bg-[var(--bg-elevated)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:border-[var(--border-strong)] transition-colors"
               >
                 <Github className="w-4 h-4" />
-                <span>GitHub</span>
+                <span>GitHub Repos</span>
                 <ExternalLink className="w-3 h-3 opacity-60" />
               </a>
+
+              {PROFILE.phone && (
+                <a
+                  href={`tel:${PROFILE.phone.replace(/\s+/g, '')}`}
+                  className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium border border-[var(--border-subtle)] bg-[var(--bg-elevated)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:border-[var(--border-strong)] transition-colors"
+                >
+                  <Phone className="w-4 h-4 text-[var(--accent-blue)]" />
+                  <span>{PROFILE.phone}</span>
+                </a>
+              )}
 
               {PROFILE.linkedinUrl ? (
                 <a

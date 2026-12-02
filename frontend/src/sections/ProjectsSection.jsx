@@ -3,6 +3,7 @@ import {
   ArrowUpRight,
   CheckCircle2,
   Cpu,
+  ExternalLink,
   Eye,
   Filter,
   Lock,
@@ -14,6 +15,7 @@ import { Github } from '../components/BrandIcons';
 import { ProjectVisual } from '../components/ProjectVisual';
 import { Reveal } from '../components/Reveal';
 import { SectionHeading } from '../components/SectionHeading';
+import { PROFILE } from '../data/profile';
 import { PROJECT_FILTERS, PROJECTS } from '../data/projects';
 
 export function ProjectsSection({ onSelectProject }) {
@@ -37,11 +39,23 @@ export function ProjectsSection({ onSelectProject }) {
       className="py-20 sm:py-24 border-t border-[var(--border-subtle)] bg-[var(--bg-secondary)]"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <SectionHeading
-          eyebrow="Featured Projects"
-          title="Selected engineering & AI/ML builds"
-          description="Full-stack systems, machine learning models, and backend applications designed with clean architecture and real utility."
-        />
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+          <SectionHeading
+            eyebrow="Featured Projects"
+            title="Selected engineering & AI/ML builds"
+            description="Full-stack systems, machine learning models, and live web platforms synced with my GitHub repositories."
+          />
+          <a
+            href={PROFILE.githubReposUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold border border-[var(--border-strong)] bg-[var(--bg-elevated)] text-[var(--text-primary)] hover:border-[var(--accent-blue)] transition-colors shrink-0 self-start sm:self-auto mb-4 sm:mb-12"
+          >
+            <Github className="w-4 h-4" />
+            <span>All GitHub Repositories</span>
+            <ExternalLink className="w-3.5 h-3.5 opacity-70" />
+          </a>
+        </div>
 
         {/* Interactive Technology Filter */}
         <Reveal className="mb-10 flex flex-wrap items-center gap-2">
@@ -166,16 +180,26 @@ export function ProjectsSection({ onSelectProject }) {
                     <span>View Details</span>
                   </button>
 
-                  <a
-                    href={flagshipProject.githubUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold border border-[var(--border-strong)] bg-[var(--bg-subtle)] text-[var(--text-primary)] hover:border-[var(--accent-blue)] transition-colors"
-                  >
-                    <Github className="w-4 h-4" />
-                    <span>GitHub Repo</span>
-                    <ArrowUpRight className="w-3.5 h-3.5 opacity-70" />
-                  </a>
+                  {flagshipProject.githubUrl ? (
+                    <a
+                      href={flagshipProject.githubUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold border border-[var(--border-strong)] bg-[var(--bg-subtle)] text-[var(--text-primary)] hover:border-[var(--accent-blue)] transition-colors"
+                    >
+                      <Github className="w-4 h-4" />
+                      <span>GitHub Repo</span>
+                      <ArrowUpRight className="w-3.5 h-3.5 opacity-70" />
+                    </a>
+                  ) : (
+                    <span
+                      title="Source repository is currently private"
+                      className="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl text-xs font-mono border border-[var(--border-subtle)] text-[var(--text-muted)] opacity-80"
+                    >
+                      <Lock className="w-3.5 h-3.5" />
+                      <span>{flagshipProject.repoLabel || 'Private Repository'}</span>
+                    </span>
+                  )}
 
                   {flagshipProject.liveUrl ? (
                     <a
@@ -300,6 +324,18 @@ export function ProjectsSection({ onSelectProject }) {
                         <Lock className="w-3 h-3" />
                         <span>Repo Pending</span>
                       </button>
+                    )}
+
+                    {project.liveUrl && (
+                      <a
+                        href={project.liveUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-semibold border border-emerald-500/30 bg-emerald-500/10 text-emerald-400 hover:bg-emerald-500/20 transition-colors"
+                      >
+                        <span>Live Web</span>
+                        <ArrowUpRight className="w-3.5 h-3.5" />
+                      </a>
                     )}
                   </div>
 

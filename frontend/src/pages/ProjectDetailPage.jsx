@@ -160,7 +160,7 @@ export function ProjectDetailPage() {
                 className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-mono border border-[var(--border-subtle)] text-[var(--text-muted)] opacity-70 cursor-not-allowed"
               >
                 <Lock className="w-4 h-4" />
-                <span>Repository Link Pending</span>
+                <span>{project.repoLabel || 'Repository Link Pending'}</span>
               </button>
             )}
 

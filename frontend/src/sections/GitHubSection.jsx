@@ -77,13 +77,13 @@ export function GitHubSection() {
           </div>
 
           <a
-            href={PROFILE.githubUrl}
+            href={PROFILE.githubReposUrl}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold border border-[var(--border-strong)] bg-[var(--bg-subtle)] text-[var(--text-primary)] hover:border-[var(--accent-blue)] transition-colors shrink-0"
           >
             <Github className="w-4 h-4" />
-            <span>View GitHub Profile</span>
+            <span>View All Repositories</span>
             <ExternalLink className="w-3.5 h-3.5 opacity-70" />
           </a>
         </Reveal>

@@ -172,7 +172,7 @@ export function ProjectModal({ project, onClose }) {
                     className="inline-flex items-center gap-2 px-4 py-2 rounded-lg text-sm border border-[var(--border-subtle)] text-[var(--text-muted)] opacity-65 cursor-not-allowed"
                   >
                     <Lock className="w-3.5 h-3.5" />
-                    <span>GitHub Link Pending</span>
+                    <span>{project.repoLabel || 'GitHub Link Pending'}</span>
                   </button>
                 )}
 

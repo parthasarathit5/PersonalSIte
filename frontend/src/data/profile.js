@@ -4,7 +4,8 @@
  */
 
 export const PROFILE = {
-  name: 'T. Partha Sarathi',
+  name: 'Talapala Partha Sarathi',
+  shortName: 'T. Partha Sarathi',
   initials: 'TPS',
   headline: 'Software Developer | Python Developer | AI/ML Enthusiast',
   heroIntro:
@@ -12,13 +13,15 @@ export const PROFILE = {
   location: 'Chennai, India',
   currentStatus: 'Pursuing B.Tech in AI & ML · Expected 2027',
   avatarImage: null, // Optional path e.g. '/images/profile.jpg' — uses initials badge until provided
-  resumeUrl: '/resume.pdf', // Replace with your uploaded PDF at frontend/public/resume.pdf
+  resumeUrl: '/resume.pdf', // Served from frontend/public/resume.pdf
 
-  // Configurable contact & social links (never fabricated)
-  email: import.meta.env.VITE_CONTACT_EMAIL?.trim() || '',
+  // Direct contact & social links
+  email: import.meta.env.VITE_CONTACT_EMAIL?.trim() || 'talapalaparthasarathi9@gmail.com',
+  phone: import.meta.env.VITE_CONTACT_PHONE?.trim() || '+91 7780383832',
   linkedinUrl: import.meta.env.VITE_LINKEDIN_URL?.trim() || '',
   githubUsername: 'parthasarathit5',
   githubUrl: 'https://github.com/parthasarathit5',
+  githubReposUrl: 'https://github.com/parthasarathit5?tab=repositories',
 
   // Optional backend / form endpoints
   apiBaseUrl: import.meta.env.VITE_API_BASE_URL?.trim() || '',
@@ -27,9 +30,9 @@ export const PROFILE = {
 
 export const ABOUT_CONTENT = {
   summary: [
-    'I am currently pursuing a B.Tech in Artificial Intelligence and Machine Learning at Saveetha Institute of Medical and Technical Sciences (SIMATS), Chennai (expected graduation in 2027), with 9 months of hands-on industry internship experience.',
+    'I am Talapala Partha Sarathi, currently pursuing a B.Tech in Artificial Intelligence and Machine Learning at Saveetha Institute of Medical and Technical Sciences (SIMATS), Chennai (expected graduation in 2027), with 9 months of hands-on industry internship experience.',
     'My core focus lies at the intersection of backend engineering and applied machine learning. I enjoy designing clean REST APIs with Python, Django, and FastAPI, modeling relational data in PostgreSQL, and building machine learning workflows that solve practical real-world problems.',
-    'Alongside Python and Java fundamentals, I build responsive React interfaces and end-to-end applications—from intelligent personal finance platforms like LifeLedger AI to transaction fraud classification and academic prediction models.',
+    'Alongside Python and Java fundamentals, I build responsive React and Flutter interfaces and end-to-end applications—from intelligent personal finance platforms like LifeLedger AI to full-stack e-commerce, attendance LMS, fraud classification, and academic prediction systems.',
   ],
   highlights: [
     {
@@ -48,9 +51,9 @@ export const ABOUT_CONTENT = {
       detail: 'PostgreSQL, FastAPI & Java basics',
     },
     {
-      label: 'Applied AI / ML',
-      value: 'Scikit-learn Pipelines',
-      detail: 'Classification, forecasting & anomaly detection',
+      label: 'Direct Contact',
+      value: '+91 7780383832',
+      detail: 'talapalaparthasarathi9@gmail.com',
     },
   ],
 };
@@ -65,4 +68,3 @@ export const NAV_ITEMS = [
   { id: 'certifications', label: 'Certifications' },
   { id: 'contact', label: 'Contact' },
 ];
-

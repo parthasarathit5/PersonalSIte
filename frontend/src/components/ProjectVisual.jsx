@@ -1,10 +1,14 @@
 import {
   Activity,
+  CalendarCheck,
   CloudSun,
+  Gamepad2,
   GraduationCap,
+  Layers,
   ShieldAlert,
   ShoppingBasket,
   Sparkles,
+  UtensilsCrossed,
 } from 'lucide-react';
 
 export function ProjectVisual({ type = 'finance-ai', compact = false }) {
@@ -31,7 +35,7 @@ export function ProjectVisual({ type = 'finance-ai', compact = false }) {
           </span>
           <span className="text-emerald-400 flex items-center gap-1">
             <Activity className="w-3.5 h-3.5" />
-            Active Pipeline
+            Live on Web
           </span>
         </div>
 
@@ -64,33 +68,61 @@ export function ProjectVisual({ type = 'finance-ai', compact = false }) {
   }
 
   const presets = {
+    delivery: {
+      icon: UtensilsCrossed,
+      gradient: 'from-orange-950/60 via-[#15101b] to-rose-950/60',
+      badge: 'Food Delivery + Payments',
+      accentText: 'text-orange-300',
+      subtitle: 'Django · Flutter · UPI & Razorpay',
+    },
+    gaming: {
+      icon: Gamepad2,
+      gradient: 'from-violet-950/65 via-[#101024] to-fuchsia-950/60',
+      badge: 'DRF + Supabase + JWT',
+      accentText: 'text-fuchsia-300',
+      subtitle: 'Flutter · Virtual Wallets & Tournaments',
+    },
+    attendance: {
+      icon: CalendarCheck,
+      gradient: 'from-cyan-950/65 via-[#0d1724] to-blue-950/60',
+      badge: 'Institutional LMS',
+      accentText: 'text-cyan-300',
+      subtitle: 'JavaScript · Firebase · Android APK',
+    },
     weather: {
       icon: CloudSun,
       gradient: 'from-sky-950/65 via-[#0d1526] to-indigo-950/60',
       badge: 'OpenWeatherMap REST API',
       accentText: 'text-sky-300',
-      subtitle: 'Python · Tkinter Desktop UI',
+      subtitle: 'Python · CLI & Tkinter Desktop UI',
     },
     fraud: {
       icon: ShieldAlert,
       gradient: 'from-rose-950/55 via-[#131020] to-violet-950/60',
-      badge: 'Classification Pipeline',
+      badge: 'Fraud Classification',
       accentText: 'text-rose-300',
-      subtitle: 'Pandas · NumPy · Scikit-learn',
+      subtitle: 'Random Forest · Isolation Forest',
     },
     student: {
       icon: GraduationCap,
       gradient: 'from-indigo-950/65 via-[#0e1324] to-blue-950/60',
-      badge: 'Logistic Regression',
+      badge: 'Logistic Regression & Tree',
       accentText: 'text-indigo-300',
       subtitle: 'Academic Outcome Modeling',
     },
     grocery: {
       icon: ShoppingBasket,
       gradient: 'from-emerald-950/55 via-[#0c171c] to-cyan-950/60',
-      badge: 'Django + PostgreSQL',
+      badge: 'Django E-Commerce',
       accentText: 'text-emerald-300',
-      subtitle: 'Full-Stack Store Operations',
+      subtitle: 'Python · Django · Render Cloud',
+    },
+    portfolio: {
+      icon: Layers,
+      gradient: 'from-blue-950/65 via-[#0c1122] to-violet-950/65',
+      badge: 'React + FastAPI + Firebase',
+      accentText: 'text-blue-300',
+      subtitle: 'Portfolio & Document Viewer',
     },
   };
 
@@ -118,4 +150,3 @@ export function ProjectVisual({ type = 'finance-ai', compact = false }) {
     </div>
   );
 }
-
