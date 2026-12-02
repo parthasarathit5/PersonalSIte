@@ -90,7 +90,7 @@ export function ResumeModal({ open, resumeAvailable, onClose }) {
                 <div className="flex justify-end gap-3">
                   <a
                     href={PROFILE.resumeUrl}
-                    download="T_Partha_Sarathi_Resume.pdf"
+                    download="TALAPALA_PARTHA_SARATHI_Resume.pdf"
                     className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg text-sm font-semibold text-white bg-gradient-to-r from-blue-600 to-violet-600 hover:from-blue-500 hover:to-violet-500 transition-all"
                   >
                     <Download className="w-4 h-4" />

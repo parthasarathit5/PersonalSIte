@@ -47,7 +47,7 @@ export function ResumeSection({ resumeAvailable, onOpenResume }) {
                     B.Tech in AI &amp; ML · SIMATS Chennai
                   </div>
                   <div className="text-xs text-[var(--text-muted)] mt-0.5">
-                    Expected 2027 · CGPA 8.41 · 12th 91% · 10th 100%
+                    Expected 2027 · CGPA 8.41 · 12th: Narayana Junior College (91%) · 10th: Macca High School (100%)
                   </div>
                 </div>
 
@@ -94,7 +94,7 @@ export function ResumeSection({ resumeAvailable, onOpenResume }) {
                 <>
                   <a
                     href={PROFILE.resumeUrl}
-                    download="T_Partha_Sarathi_Resume.pdf"
+                    download="TALAPALA_PARTHA_SARATHI_Resume.pdf"
                     className="w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl text-sm font-semibold text-white bg-gradient-to-r from-blue-600 to-violet-600 hover:from-blue-500 hover:to-violet-500 shadow-lg shadow-blue-600/20 transition-all"
                   >
                     <Download className="w-4 h-4" />
