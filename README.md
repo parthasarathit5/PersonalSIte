@@ -21,12 +21,13 @@
 
 | Surface | URL / Location | Purpose |
 | :--- | :--- | :--- |
+| **Live Portfolio (Firebase Hosting)** | [`parthasarathi-portfolio-2026.web.app`](https://parthasarathi-portfolio-2026.web.app) | Production live website for recruiters & companies |
 | **GitHub Repository** | [`github.com/parthasarathit5/PersonalSIte`](https://github.com/parthasarathit5/PersonalSIte) | Complete frontend, backend & deployment config |
 | **Frontend (Local Dev)** | `http://localhost:5173` | React SPA portfolio dashboard |
 | **Backend API Root (Local)** | `http://127.0.0.1:8000/` | FastAPI service metadata |
 | **API Interactive Docs** | `http://127.0.0.1:8000/docs` | Swagger UI to test API endpoints live |
 | **Database & Health Status** | `http://127.0.0.1:8000/api/v1/health` | Live DB dialect, tables & `contact_messages` count |
-| **Vercel Deployment Config** | [`vercel.json`](./vercel.json) | Automated frontend build & SPA rewrite rules |
+| **Firebase & Vercel Configs** | [`firebase.json`](./firebase.json) · [`vercel.json`](./vercel.json) | Hosting & SPA rewrite configurations |
 
 > **Note:** When deployed to Vercel, the static React frontend runs on your `.vercel.app` domain. To persist contact form submissions in production, connect `VITE_API_BASE_URL` to a hosted FastAPI + PostgreSQL instance (e.g., Render/Railway + Neon/Supabase) or configure `VITE_FORMSPREE_ENDPOINT`.
 
